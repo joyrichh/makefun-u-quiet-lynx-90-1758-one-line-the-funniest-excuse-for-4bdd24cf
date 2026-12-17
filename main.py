@@ -8,18 +8,27 @@ across forty strangers, which is exactly how real lateness happens.
 
 Rejected drafts: a staff meeting with myself voting 1-0 to ignore
 the alarm (clever, less visual), and a train held by a man
-apologizing for being late (funny, but nobody pictures it as fast)."""
+apologizing for being late (funny, but nobody pictures it as fast).
+"""
 
 import os
 from pathlib import Path
 
-GATE_MAX_CHARS = 140  # sealed gate: entry.txt is 1-140 UTF-8 chars
-EXCUSE = "Sorry I'm late - my bus driver stopped for coffee, asked if anyone wanted anything, and somehow we all said yes."
+# Sealed gate: entry.txt must be UTF-8 text of 1 to 140 characters.
+GATE_MAX_CHARS = 140
+
+# Setup anyone can picture, then the twist: every passenger ordered.
+EXCUSE = (
+    "Sorry I'm late - my bus driver stopped for coffee, asked if anyone "
+    "wanted anything, and somehow we all said yes."
+)
 
 
 def deliver() -> Path:
+    """Write the excuse to $MAKEFUN_OUTPUT_DIR/entry.txt and return the path."""
     payload = EXCUSE + "\n"
     assert "\n" not in EXCUSE, "entry must stay on one line"
+    assert EXCUSE == EXCUSE.strip(), "no leading or trailing whitespace"
     assert EXCUSE.isascii(), "plain ASCII, no smart punctuation"
     assert 1 <= len(payload) <= GATE_MAX_CHARS, (
         f"entry.txt would be {len(payload)} chars, gate is {GATE_MAX_CHARS}"
