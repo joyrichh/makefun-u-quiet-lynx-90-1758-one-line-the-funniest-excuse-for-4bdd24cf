@@ -13,7 +13,7 @@ apologizing for being late (funny, but nobody pictures it as fast)."""
 import os
 from pathlib import Path
 
-GATE_MAX_CHARS = 140
+GATE_MAX_CHARS = 140  # sealed gate: entry.txt is 1-140 UTF-8 chars
 EXCUSE = "Sorry I'm late - my bus driver stopped for coffee, asked if anyone wanted anything, and somehow we all said yes."
 
 
